@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+/* Google Fonts served locally from /public/fonts with font-display: swap */
+@font-face {
+  font-family: "Bebas Neue";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/bebas-neue-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Permanent Marker";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/permanent-marker-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Orbitron";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/orbitron-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Orbitron";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/orbitron-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Rubik Glitch";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/rubik-glitch-400.woff2") format("woff2");
+}
+
+:root {
+  /* Core Palette (PROJECT_BIBLE.md) */
+  --void: #05060A;
+  --navy: #0B1026;
+  --web-white: #E8ECF5;
+  --spider-red: #E0182D;
+  --neon-cyan: #19E6FF;
+  --symbiote: #0A0A0F;
+  --glitch-accent: #7B2CFF;
+  --gold-dawn: #FFB347;
+
+  /* Semantic Theme Defaults (Classic Mode) */
+  --bg-primary: var(--void);
+  --bg-elevated: var(--navy);
+  --accent-primary: var(--spider-red);
+  --accent-secondary: var(--neon-cyan);
+  --letterbox-h: 0px;
+
+  /* Typography Roles */
+  --font-display: "Bebas Neue", Impact, sans-serif;
+  --font-body: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-comic: "Permanent Marker", cursive;
+  --font-tech: "Orbitron", ui-monospace, monospace;
+  --font-glitch: "Rubik Glitch", var(--font-tech);
+
+  color-scheme: dark;
+}
+
+:root[data-theme="symbiote"] {
+  --bg-primary: var(--symbiote);
+  --bg-elevated: #12101C;
+  --accent-primary: var(--glitch-accent);
+  --accent-secondary: var(--web-white);
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  min-height: 100%;
+  background-color: var(--bg-primary);
+  color: var(--web-white);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  overflow-x: clip;
+}
+
+/* Lenis smooth scroll base rules */
+html.lenis,
+html.lenis body {
+  min-height: 100%;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Custom Spider Cursor */
+html.spider-cursor-active,
+html.spider-cursor-active body,
+html.spider-cursor-active a,
+html.spider-cursor-active button {
+  cursor: none !important;
+}
+
+.spider-cursor-ring {
+  color: var(--accent-secondary);
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+.spider-cursor-ring[data-hover="true"] {
+  color: var(--accent-primary);
+}
+
+/* Film grain stepped motion */
+@keyframes film-grain-shift {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-2%, 1.5%); }
+  40% { transform: translate(1.5%, -2%); }
+  60% { transform: translate(-1%, -1.5%); }
+  80% { transform: translate(2%, 1%); }
+}
+
+.film-grain-animate {
+  animation: film-grain-shift 0.45s steps(2) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-grain-animate {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 2px;
+}
