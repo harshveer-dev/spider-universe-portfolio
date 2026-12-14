@@ -1,4 +1,4 @@
-import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{o as t,s as n}from"./motion-stack-DDQySaME.js";import{$ as r,St as i,b as a,dt as o,jt as s,lt as c,u as l,xt as u}from"./r3f-stack-BnvD35iB.js";import{c as d,d as f}from"./index-C4Q8FcMw.js";import{n as p}from"./webglSupport-CyhadJez.js";var m=e(n(),1),h=`precision highp float;
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{o as t,s as n}from"./motion-stack-DDQySaME.js";import{$ as r,St as i,b as a,dt as o,jt as s,lt as c,u as l,xt as u}from"./r3f-stack-BnvD35iB.js";import{c as d,d as f}from"./index-CvewM2JX.js";import{n as p}from"./webglSupport-CyhadJez.js";var m=e(n(),1),h=`precision highp float;
 
 uniform float uTime;
 uniform float uProgress;

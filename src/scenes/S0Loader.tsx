@@ -40,8 +40,8 @@ export default function S0Loader() {
 
     let frame = 0;
     const start = performance.now();
-    const minSweepMs = 550;
-    const softCapMs = 2000;
+    const minSweepMs = 400;
+    const softCapMs = 1400;
 
     const tick = (now: number) => {
       const elapsed = now - start;
